@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
 
-
 class Student(ABC):
     def __init__(self, name, dept, season):
         self.name = name
@@ -8,15 +7,16 @@ class Student(ABC):
         self.season = season
 
     @abstractmethod
-    def level(self, level):
+    def level(self, level: int) -> str:
         pass
 
     @abstractmethod
-    def semester(self, semester):
+    def semester(self, semester: int) -> str:
         pass
 
-
 class Informations(Student):
+    def __init__(self, name, dept, season):
+        super().__init__(name, dept, season)
 
     def level(self, level):
         return f"Name: {self.name}, Level: {level}"
